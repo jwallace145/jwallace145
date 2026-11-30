@@ -16,29 +16,71 @@ Outside of work, everything I build lives under [**JWall Engineering**](https://
 
 ## What I'm building
 
-### [JWall Engineering](https://github.com/JWall-Engineering) — the parent organization
-
-Each major project lives in its own GitHub organization, and JWall Engineering owns and manages them all. Their cloud infrastructure is managed in one place, the [JWall Engineering platform](https://github.com/JWall-Engineering/platform). It runs on JAWS as its first customer, across AWS and Databricks today, with more clouds to come.
-
-### [JAWS](https://github.com/Jaws-Platform) — a managed cloud infrastructure platform
-
-JAWS is the platform underneath everything I run in the cloud: static sites, Lichess bots, spot and GPU research jobs, and Databricks workspaces on Unity Catalog, all in a multi-account AWS Organization with SSO and no IAM users. Each project declares what it needs in one YAML file, and a Python CLI turns it into Terraform built from open-source module families published to the [Terraform Registry](https://registry.terraform.io/namespaces/Jaws-Platform). Project repositories keep no Terraform of their own: reusable workflows give them plan comments, per-PR previews, and OIDC-scoped releases.
-
-### [Braveheart](https://github.com/Braveheart-Chess) — a chess engine
-
-A UCI chess engine in Rust: a heavily optimized alpha-beta search paired with an NNUE evaluator trained on 3.2 billion positions, all from games Braveheart has played against itself. Every change has to earn its merge: CI benchmarks speed and search efficiency against bars that only rise, and changes ship only after passing SPRT gates for Elo. It's rated about 3,170 Elo on a Stockfish-calibrated ladder and plays live as a [Lichess bot](https://lichess.org/@/jwallace145), on infrastructure from JAWS. Named for the Scotch Opening and my ancestor William Wallace.
-
-### [Pi](https://github.com/Pi-Mathematical-Reasoning) — mathematical reasoning
-
-Can a model small enough to run on a laptop beat frontier models at math? Pi is my experiment to find out: benchmark an open-weight model (Qwen3 14B) on MATH-500 answers and miniF2F proofs, fine-tune it hard on math, then benchmark it again against its original checkpoint and larger models. Every run is pinned and resumable, and every proof comes back as a Lean 4 file checked independently, so correctness never rests on the model's word.
-
-I also keep the [CS Survival Guide](https://survival-guide.jwall.engineering/), a field guide to computer science fundamentals, with its companion Python library on [PyPI](https://pypi.org/project/cs-survival-kit/).
-
-## Tech I reach for
-
-- **Backend** — Python, Go, Java, TypeScript (Node), Rust
-- **Frontend** — React, Next.js
-- **Infrastructure** — AWS, Terraform, Docker, Kubernetes, Databricks
+<table>
+  <tr>
+    <td width="120" align="center">
+      <a href="https://github.com/Jaws-Platform">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jaws-Platform/jaws-branding/main/assets/avatar/jaws-avatar.png">
+          <img src="https://raw.githubusercontent.com/Jaws-Platform/jaws-branding/main/assets/logo/jaws-logo.png" width="88" alt="JAWS logo">
+        </picture>
+      </a>
+    </td>
+    <td>
+      <b><a href="https://github.com/Jaws-Platform">JAWS</a></b> — a managed cloud infrastructure platform
+      <br><br>
+      Each project declares what it needs in one YAML file, and JAWS turns it into Terraform, scoped CI roles, previews and releases, with no Terraform in the project's own repository. The <a href="https://github.com/JWall-Engineering/platform">JWall Engineering platform</a> is its first customer and runs all of my infrastructure on it, across AWS and Databricks today, with more clouds to come.
+      <br><br>
+      <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" alt="Python">
+      <img src="https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=white" alt="Terraform">
+      <img src="https://img.shields.io/badge/AWS-FF9900" alt="AWS">
+      <img src="https://img.shields.io/badge/Databricks-FF3621?logo=databricks&logoColor=white" alt="Databricks">
+      <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions">
+    </td>
+  </tr>
+  <tr>
+    <td width="120" align="center">
+      <a href="https://github.com/Braveheart-Chess">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Braveheart-Chess/braveheart-branding/main/avatar.png">
+          <img src="https://raw.githubusercontent.com/Braveheart-Chess/braveheart-branding/main/logo.png" width="88" alt="Braveheart logo">
+        </picture>
+      </a>
+    </td>
+    <td>
+      <b><a href="https://github.com/Braveheart-Chess">Braveheart</a></b> — a chess engine
+      <br><br>
+      A UCI engine in Rust: an alpha-beta search with an NNUE evaluator trained on 3.2 billion positions from its own games. No change ships without passing SPRT gates for Elo. Rated about 3,170 Elo and live as a <a href="https://lichess.org/@/jwallace145">Lichess bot</a>. Named for the Scotch Opening and my ancestor William Wallace.
+      <br><br>
+      <img src="https://img.shields.io/badge/Rust-CE422B?logo=rust&logoColor=white" alt="Rust">
+      <img src="https://img.shields.io/badge/NNUE-6E7781" alt="NNUE">
+      <img src="https://img.shields.io/badge/CUDA-76B900?logo=nvidia&logoColor=white" alt="CUDA">
+      <img src="https://img.shields.io/badge/AWS-FF9900" alt="AWS">
+      <img src="https://img.shields.io/badge/Lichess-6E7781?logo=lichess&logoColor=white" alt="Lichess">
+    </td>
+  </tr>
+  <tr>
+    <td width="120" align="center">
+      <a href="https://github.com/Pi-Mathematical-Reasoning">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pi-Mathematical-Reasoning/pi-branding/main/assets/avatar/pi-avatar.png">
+          <img src="https://raw.githubusercontent.com/Pi-Mathematical-Reasoning/pi-branding/main/assets/logo/pi-logo.png" width="88" alt="Pi logo">
+        </picture>
+      </a>
+    </td>
+    <td>
+      <b><a href="https://github.com/Pi-Mathematical-Reasoning">Pi</a></b> — mathematical reasoning
+      <br><br>
+      Can a model small enough to run on a laptop beat frontier models at math? Pi fine-tunes an open-weight model hard on mathematics and benchmarks it on MATH-500 and miniF2F. Every proof comes back as a Lean 4 file that is checked independently, so correctness never rests on the model's word.
+      <br><br>
+      <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" alt="Python">
+      <img src="https://img.shields.io/badge/Lean_4-6E7781" alt="Lean 4">
+      <img src="https://img.shields.io/badge/Ollama-6E7781?logo=ollama&logoColor=white" alt="Ollama">
+      <img src="https://img.shields.io/badge/Qwen3-615CED" alt="Qwen3">
+      <img src="https://img.shields.io/badge/AWS-FF9900" alt="AWS">
+    </td>
+  </tr>
+</table>
 
 ## Beyond the keyboard
 
